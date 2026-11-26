@@ -2252,7 +2252,7 @@ function handleDelegatedClick(e) {
     const target = e.target.closest("button, [data-nav-jump], [data-select-patient], [data-view-patient], [data-view-doctor], [data-sort-page], [data-notif-id], [data-close-modal]");
     if (!target) return;
 
-    if (target.type === "submit") {
+    if (target.getAttribute("type") === "submit") {
         const form = target.closest("form");
         if (form) {
             e.preventDefault();
