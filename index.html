@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCore Enterprise — Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Fixed Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M2 12h20"/>
+                    <rect x="4" y="4" width="16" height="16" rx="4" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">MedCore<span class="brand-accent">HMS</span></span>
+                <span class="brand-sub">Enterprise Health Cloud</span>
+            </div>
+            <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close sidebar">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-section-label">MAIN MENU</div>
+        <nav class="sidebar-nav" aria-label="Primary Navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <span class="nav-icon" data-icon="dashboard"></span>
+                <span class="nav-label">Dashboard</span>
+            </button>
+            <button class="nav-item" data-page="patients">
+                <span class="nav-icon" data-icon="patients"></span>
+                <span class="nav-label">Patients</span>
+                <span class="nav-badge" id="navBadgePatients">0</span>
+            </button>
+            <button class="nav-item" data-page="doctors">
+                <span class="nav-icon" data-icon="doctors"></span>
+                <span class="nav-label">Doctors</span>
+            </button>
+            <button class="nav-item" data-page="appointments">
+                <span class="nav-icon" data-icon="appointments"></span>
+                <span class="nav-label">Appointments</span>
+                <span class="nav-badge badge-teal" id="navBadgeAppointments">0</span>
+            </button>
+            <button class="nav-item" data-page="departments">
+                <span class="nav-icon" data-icon="departments"></span>
+                <span class="nav-label">Departments</span>
+            </button>
+
+            <div class="sidebar-section-label">CLINICAL &amp; OPERATIONS</div>
+            <button class="nav-item" data-page="records">
+                <span class="nav-icon" data-icon="records"></span>
+                <span class="nav-label">Medical Records</span>
+            </button>
+            <button class="nav-item" data-page="billing">
+                <span class="nav-icon" data-icon="billing"></span>
+                <span class="nav-label">Billing &amp; Payments</span>
+            </button>
+            <button class="nav-item" data-page="staff">
+                <span class="nav-icon" data-icon="staff"></span>
+                <span class="nav-label">Staff Management</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <span class="nav-icon" data-icon="settings"></span>
+                <span class="nav-label">Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="emergency-card">
+                <div class="emergency-header">
+                    <span class="pulse-dot"></span>
+                    <span class="emergency-title">ER Status: Normal</span>
+                </div>
+                <p class="emergency-desc">ICU Occupancy: <strong>78%</strong> (18/23 beds)</p>
+                <button id="quickBookEmergencyBtn" class="btn btn-sm btn-teal-soft w-full">
+                    + Quick Admission
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+                <div class="page-breadcrumb">
+                    <span class="breadcrumb-root">MedCore Portal</span>
+                    <span class="breadcrumb-sep">/</span>
+                    <h1 id="topbarPageTitle" class="topbar-title">Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="topbar-search-wrap">
+                <div class="global-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="globalSearchInput" placeholder="Search patients, doctors, appointments, invoices... (Ctrl+K)" autocomplete="off">
+                    <button id="clearGlobalSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+                </div>
+                <div id="globalSearchResults" class="global-search-dropdown hidden"></div>
+            </div>
+
+            <div class="topbar-right">
+                <button id="topQuickAppointmentBtn" class="btn btn-primary btn-sm hide-xs">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>Book Appointment</span>
+                </button>
+
+                <!-- Notification Center -->
+                <div class="dropdown-container">
+                    <button id="notificationBtn" class="icon-btn" aria-label="Notifications">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span id="notificationCountBadge" class="notif-badge">4</span>
+                    </button>
+                    <div id="notificationDropdown" class="dropdown-menu notif-dropdown hidden">
+                        <div class="dropdown-header">
+                            <div>
+                                <h4>Notifications</h4>
+                                <span id="notifUnreadSub" class="text-xs text-muted">4 unread alerts</span>
+                            </div>
+                            <button id="markAllReadBtn" class="btn-link">Mark all read</button>
+                        </div>
+                        <div id="notificationList" class="notif-list"></div>
+                        <div class="dropdown-footer">
+                            <button id="clearNotificationsBtn" class="btn-link text-xs">Clear all notifications</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile Menu -->
+                <div class="dropdown-container">
+                    <button id="profileMenuBtn" class="profile-trigger" aria-label="User Profile Menu">
+                        <div class="avatar avatar-md bg-gradient-blue" id="topbarUserAvatar">AH</div>
+                        <div class="profile-meta hide-sm">
+                            <span class="profile-name" id="topbarUserName">Dr. Sarah Jenkins</span>
+                            <span class="profile-role" id="topbarUserRole">Chief Medical Officer</span>
+                        </div>
+                        <svg class="chevron-icon hide-sm" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                    <div id="profileDropdown" class="dropdown-menu profile-dropdown hidden">
+                        <div class="profile-dropdown-header">
+                            <strong id="dropdownUserName">Dr. Sarah Jenkins</strong>
+                            <span id="dropdownUserEmail" class="text-xs text-muted">s.jenkins@medcore-hospital.org</span>
+                        </div>
+                        <button class="dropdown-item" data-nav-target="settings" data-settings-tab="profile">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            My Profile
+                        </button>
+                        <button class="dropdown-item" data-nav-target="settings" data-settings-tab="hospital">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h-6"/></svg>
+                            Hospital Configuration
+                        </button>
+                        <button class="dropdown-item" data-nav-target="appointments">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            Today's Schedule
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button id="resetDemoDataBtn" class="dropdown-item text-danger">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                            Reset Sample Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Main Content Container -->
+        <main id="mainContent" class="main-content">
+            <!-- Rendered dynamically by js/app.js -->
+        </main>
+    </div>
+
+    <!-- Universal Modal Dialog -->
+    <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div id="modalContainer" class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Modal Title</h3>
+                <button id="closeModalBtn" class="icon-btn" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
